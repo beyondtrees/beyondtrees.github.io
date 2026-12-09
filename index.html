@@ -276,6 +276,55 @@ section{padding:64px 0}
 .call p{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px}
 .call .stub{font-size:12.5px;color:#9aa090;font-style:italic}
 
+/* ---------- Related organizations ---------- */
+#collection{padding-bottom:20px}
+#network{padding:44px 0 34px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:24px}
+.rel{
+  display:flex;flex-direction:column;gap:6px;text-decoration:none;
+  border:1px solid var(--line);border-radius:12px;padding:22px 24px;background:var(--paper);
+  transition:transform .2s ease, box-shadow .2s, border-color .2s;
+}
+.rel:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--leaf)}
+.rel .rel-form{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--earth);font-weight:600}
+.rel h3{font-family:"Fraunces",serif;font-size:19px;font-weight:600;line-height:1.2}
+.rel p{font-size:13.5px;color:var(--ink-soft)}
+.rel .rel-url{margin-top:auto;padding-top:8px;font-size:12.5px;color:var(--leaf);font-weight:600}
+
+/* ---------- Call for submissions (modal) ---------- */
+html.modal-open{overflow:hidden}
+dialog.call-modal{
+  width:min(760px,calc(100vw - 28px));max-height:min(86vh,900px);margin:auto;padding:0;
+  border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+dialog.call-modal[open]{display:flex;flex-direction:column;animation:callIn .25s ease}
+dialog.call-modal::backdrop{background:rgba(35,48,31,.5);backdrop-filter:blur(3px)}
+@keyframes callIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.call-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 22px;border-bottom:1px solid var(--line);background:var(--cream);flex-shrink:0;
+}
+.call-bar .sec-kicker{color:var(--leaf)}
+.call-close{
+  font:inherit;font-size:20px;line-height:1;width:34px;height:34px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);transition:.2s;
+}
+.call-close:hover{border-color:var(--leaf);color:var(--leaf)}
+.call-doc{overflow:auto;padding:28px 34px 34px}
+@media(max-width:600px){.call-doc{padding:22px 20px 28px}}
+.call-doc h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(22px,3.6vw,30px);line-height:1.15;margin-bottom:18px}
+.call-doc h2 em{color:var(--leaf)}
+.call-doc h3{font-family:"Fraunces",serif;font-weight:600;font-size:19px;margin:24px 0 10px}
+.call-doc p{font-size:15px;color:var(--ink-soft);margin-bottom:14px}
+.call-doc p b{color:var(--ink)}
+.call-doc ul{margin:0 0 16px 20px}
+.call-doc li{font-size:15px;color:var(--ink-soft);margin-bottom:8px}
+.call-doc li b{color:var(--ink)}
+.call-doc a{color:var(--leaf);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.call-doc .contacts p{font-size:14px;margin-bottom:8px}
+.call-doc .ref{font-size:13px}
+
 /* ---------- Footer ---------- */
 footer.site{border-top:1px solid var(--line);padding:36px 0 64px;font-size:12.5px;color:var(--ink-soft);background:var(--paper)}
 footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center}
@@ -297,6 +346,7 @@ footer .row a{color:var(--leaf);font-weight:600;text-decoration:none}
     <a href="#organizers">Team</a>
     <a href="#collection">Special Collection</a>
     <a href="#join">Join</a>
+    <a href="#network">Related groups</a>
     <a class="ext" href="http://47.83.172.178:8080/#/session/S-18" target="_blank" rel="noopener">ATBC 2026 ↗</a>
   </div>
 </div></nav>
@@ -367,10 +417,11 @@ footer .row a{color:var(--leaf);font-weight:600;text-decoration:none}
   </div>
   <div class="calls">
     <div class="call feature" id="collection-card">
-      <span class="pill">Special collection · coming soon</span>
-      <h3>Call for papers: beyond-tree growth forms</h3>
-      <p>We are assembling a special collection that gathers evolutionary, functional, and socio-ecological work on lianas, palms and rattans, bamboos, and epiphytes under one perspective.</p>
-      <p class="stub">Journal: <i>Biotropica</i>. More details coming soon.</p>
+      <span class="pill">Special collection · call for submissions</span>
+      <h3>Special Collection in <i>Biotropica</i></h3>
+      <p><i>Beyond Trees: Linking Plant Growth Forms, Ecosystem Function, and Human Connections in the Tropics.</i> The collection brings together research on palms, lianas, bamboos, epiphytes, grasses, and other growth forms that are often studied separately.</p>
+      <p class="stub">Planning to submit? Please contact the organizers before you begin writing.</p>
+      <button class="cta solid" id="openCall" type="button">Read the full call →</button>
     </div>
     <div class="call" id="join">
       <span class="pill">Open call</span>
@@ -382,6 +433,80 @@ footer .row a{color:var(--leaf);font-weight:600;text-decoration:none}
     </div>
   </div>
 </div></section>
+
+<!-- ===== RELATED ORGANIZATIONS ===== -->
+<section id="network"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-kicker">Related groups</div>
+    <h2 class="sec-title">Others looking beyond trees</h2>
+    <p class="sec-lede">Networks and institutions devoted to particular growth forms.</p>
+  </div>
+  <div class="rel-grid">
+    <a class="rel" href="https://www.epigdatabase.org/" target="_blank" rel="noopener">
+      <span class="rel-form">Epiphytes</span>
+      <h3>Epiphyte Inventory Group (EpIG)</h3>
+      <p>An international network mobilizing and synthesizing data on vascular epiphytes worldwide.</p>
+      <span class="rel-url">epigdatabase.org ↗</span>
+    </a>
+    <a class="rel" href="https://www.inbar.int/" target="_blank" rel="noopener">
+      <span class="rel-form">Bamboos &amp; rattans</span>
+      <h3>International Bamboo and Rattan Organization (INBAR)</h3>
+      <p>An intergovernmental organization promoting the use of bamboo and rattan for sustainable development.</p>
+      <span class="rel-url">inbar.int ↗</span>
+    </a>
+    <a class="rel" href="https://www.worldbamboo.net/" target="_blank" rel="noopener">
+      <span class="rel-form">Bamboos</span>
+      <h3>World Bamboo Organization (WBO)</h3>
+      <p>A global community of people, businesses, associations, and institutions that share a common interest in bamboo.</p>
+      <span class="rel-url">worldbamboo.net ↗</span>
+    </a>
+  </div>
+</div></section>
+
+<!-- ===== CALL FOR SUBMISSIONS (modal, opened from the collection card or #call) ===== -->
+<dialog class="call-modal" id="callModal" aria-labelledby="callTitle">
+  <div class="call-bar">
+    <span class="sec-kicker">Call for submissions</span>
+    <button class="call-close" id="closeCall" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="call-doc">
+    <h2 id="callTitle">Special Collection in <i>Biotropica</i>: <em>Beyond Trees: Linking Plant Growth Forms, Ecosystem Function, and Human Connections in the Tropics</em></h2>
+
+    <p>The tropics are home to rich biological diversity across ecosystems that vary widely in vegetation composition, structure, climate, and productivity. Alongside trees, herbs, graminoids, epiphytes, climbers, and large monocots such as palms and bamboos help define the character of tropical vegetation. Some serve as indicators of environmental stress; others withstand disturbance and sustain ecological functions. These growth forms occupy diverse habitats and vertical layers, occurring across human-modified landscapes, and are closely connected to many cultures, knowledge systems, and livelihoods.</p>
+    <p>As climate change and biodiversity loss intensify, tropical forest conservation and restoration have gained attention as nature-based solutions. Yet an emphasis on trees and carbon storage can obscure other dimensions of plant diversity. Across forests examined in the Americas, non-tree growth forms collectively comprised the majority of vascular plant species (Spicer et al., 2020). Tropical savannas, grasslands, and wetlands further expose the limitations of a framework organized primarily around trees and their biomass. A broader growth-form perspective is needed to understand how diverse growth forms contribute to ecosystem services and human relationships with tropical vegetation.</p>
+    <p>Their influence extends beyond natural habitats to fragmented and frequently disturbed tropical landscapes, managed agroforestry systems, and urban environments. Fast-growing bananas as shade plants can improve the production stability of cash crops while enhancing food security; bamboo can help restore soil fertility and sequester carbon on degraded farmland; and epiphytes in urban systems can enhance visual appeal, biodiversity, and support mental well-being. Such applications, many rooted in traditional knowledge and practice, illustrate the potential of non-tree growth forms as nature-based solutions.</p>
+    <p>This collection brings together research on palms, lianas, bamboos, epiphytes, grasses, and other growth forms often studied separately to <b>examine how their ecological roles, interactions, and relationships with people shape tropical ecosystems and their management.</b> Individual contributions may focus on a single growth form or compare several. The collection’s Commentary will draw connections across the participating papers.</p>
+
+    <p>Topics may include, but are not limited to:</p>
+    <ul>
+      <li>Ecosystem-level effects of non-tree growth forms</li>
+      <li>Ecological interactions among plant growth forms</li>
+      <li>Contributions of diverse growth forms to ecosystem services</li>
+      <li>Conservation and knowledge gaps across overlooked growth forms, taxa, and species, including those without recognized economic value</li>
+      <li>Non-tree growth forms in nature-based solutions to environmental challenges</li>
+      <li>Cultural relationships, local and Indigenous knowledge, and livelihoods associated with diverse plant growth forms</li>
+    </ul>
+
+    <h3>What to do if you are interested in submitting?</h3>
+    <p>This special collection brings together papers on a shared theme in <i>Biotropica</i>. Each paper goes through the journal’s normal review process and is published online individually, then appears in a regular issue. The papers are connected through a Commentary written by the collection organizers, which discusses their findings and draws connections across contributions. They will not be gathered into a separate special issue.</p>
+    <ul>
+      <li><b>Contact the organizers before you begin writing.</b> Please get in touch with Aiyu Zheng (<a href="mailto:az3506@nyu.edu">az3506@nyu.edu</a>), Mingzhen Lu (<a href="mailto:ml9120@nyu.edu">ml9120@nyu.edu</a>), or Hannes De Deurwaerder (<a href="mailto:hannesd@vt.edu">hannesd@vt.edu</a>) with a brief outline of your proposed contribution, including your main question, the growth form(s) involved, and how the paper connects to the collection’s theme. This early discussion will help us coordinate contributions and identify connections among papers.</li>
+      <li><b>Prepare and submit your manuscript.</b> Follow the journal’s author guidelines and submit through its regular submission system. Your paper will undergo the normal editorial and peer review process.</li>
+      <li><b>Keep the organizers updated.</b> Please let us know when you submit and share updates on revision and acceptance so that we can track progress across the collection.</li>
+    </ul>
+    <p>We look forward to working with you together, and please don’t hesitate to reach out if you have questions.</p>
+
+    <h3>Contacts</h3>
+    <div class="contacts">
+      <p><b>Aiyu Zheng</b> (<a href="mailto:az3506@nyu.edu">az3506@nyu.edu</a>), Postdoctoral Associate, Department of Environmental Studies, New York University</p>
+      <p><b>Mingzhen Lu</b> (<a href="mailto:ml9120@nyu.edu">ml9120@nyu.edu</a>), Assistant Professor, Department of Environmental Studies, New York University</p>
+      <p><b>Hannes De Deurwaerder</b> (<a href="mailto:hannesd@vt.edu">hannesd@vt.edu</a>), Assistant Professor, Department of Forest Resources and Environmental Conservation, Virginia Tech</p>
+    </div>
+
+    <h3>References</h3>
+    <p class="ref">Spicer, M. E., Mellor, H., &amp; Carson, W. P. (2020). Seeing beyond the trees: a comparison of tropical and temperate plant growth forms and their vertical distribution. <i>Ecology</i>, <i>101</i>(4), e02974.</p>
+  </div>
+</dialog>
 
 <!-- ===== CALLIGRAPHY INK CODA ===== -->
 <div class="ink-band"><div class="wrap">
@@ -676,6 +801,27 @@ ORGS.forEach(o=>{
   d.querySelectorAll(".org-front a").forEach(a=>a.addEventListener("click",e=>e.stopPropagation()));
   orgGrid.appendChild(d);
 });
+
+/* ---------- call for submissions modal ---------- */
+const callModal=$("callModal");
+function openCall(){
+  if(callModal.open) return;
+  callModal.showModal();
+  callModal.querySelector(".call-doc").scrollTop=0;
+  document.documentElement.classList.add("modal-open");
+}
+$("openCall").addEventListener("click",openCall);
+$("closeCall").addEventListener("click",()=>callModal.close());
+// click on the dimmed backdrop closes it
+callModal.addEventListener("click",e=>{ if(e.target===callModal) callModal.close(); });
+callModal.addEventListener("close",()=>{
+  document.documentElement.classList.remove("modal-open");
+  if(location.hash==="#call") history.replaceState(null,"",location.pathname+location.search);
+});
+// a link ending in #call opens the call directly (handy for sharing)
+function callFromHash(){ if(location.hash==="#call") openCall(); }
+window.addEventListener("hashchange",callFromHash);
+callFromHash();
 
 updateReadout();
 </script>
